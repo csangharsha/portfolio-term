@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sangharsha | Cloud Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="terminal-window">
+        <div class="terminal-bar">
+            <div class="buttons">
+                <span class="close" onclick="closeEditor()">x</span>
+                <span class="minimize"></span>
+                <span class="expand"></span>
+            </div>
+            <div id="window-title" class="title">sangharsha@sydney-node: ~</div>
+        </div>
+
+        <div id="terminal-screen">
+            <div id="output">
+                <div class="line">Welcome to Sangharsha-OS v2.6.0 (Cloud Edition)</div>
+                <div class="line">Last login: <span id="date"></span> on ttys001</div>
+                <div class="line">Type <span class="highlight">'help'</span> to see available commands or <span class="highlight">'code'</span> to launch IDE.</div>
+                <br>
+            </div>
+            <div id="input-line">
+                <span class="prompt">➜ <span class="user">sangharsha</span> <span class="path">~</span></span>
+                <input type="text" id="command-input" autofocus autocomplete="off" spellcheck="false">
+            </div>
+        </div>
+
+        <div id="vs-code-editor" class="hidden">
+            <div class="editor-sidebar">
+                <div class="sidebar-title">EXPLORER</div>
+                <ul class="file-list">
+                    <li onclick="openFile('about.txt')">📄 about.txt</li>
+                    <li onclick="openFile('experience.md')">📄 experience.md</li>
+                    <li onclick="openFile('skills.json')">📄 skills.json</li>
+                    <li onclick="openFile('contact.html')">📄 contact.html</li>
+                </ul>
+            </div>
+            <div class="editor-main">
+                <div class="tabs">
+                    <div id="active-tab-name" class="tab active">
+                        welcome.txt
+                        <span class="close-tab" onclick="closeEditor()">×</span>
+                    </div>
+                </div>
+                <div class="code-area">
+                    <pre id="file-content">// System: VS Code Mode Active
+// Select a file from the sidebar to view professional details.
+// Click the red window button or type 'exit' to return to terminal.</pre>
+                </div>
+                <div class="editor-footer">
+                    <span>Ln 1, Col 1</span>
+                    <span>UTF-8</span>
+                    <span id="editor-lang">Language: Plain Text</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
